@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Окно собственника – турбаза «Бегемот» (демо)</title>
+<meta name="description" content="Демонстрационная версия окна собственника турбазы «Бегемот»: заявки, брони и календарь. Все данные учебные.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3a2e">
+<script>
+  /* манифест подключаем только по http(s): при открытии файла с диска (file://) браузер его запретил бы и написал ошибку в консоль */
+  if (location.protocol !== 'file:') { var m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m); }
+</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="assets/calendar.css">
+</head>
+<body>
+<div class="demo-bar" role="region" aria-label="Демонстрационная версия">
+  <p class="demo-text"><strong>Демонстрационная версия:</strong> гости, даты и заявки учебные. Данные хранятся только в этом браузере и никуда не отправляются.</p>
+  <div class="demo-actions" id="reset-box"></div>
+  <p class="demo-note" id="store-note" hidden></p>
+</div>
+
+<header class="app-head">
+  <img class="app-icon" src="icon.svg" alt="" width="40" height="40">
+  <div>
+    <h1>Окно собственника</h1>
+    <p>Турбаза «Бегемот», с. Силино</p>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+  <section id="view-today" class="view" aria-labelledby="h-today" hidden></section>
+  <section id="view-requests" class="view" aria-labelledby="h-requests" hidden></section>
+  <section id="view-calendar" class="view" aria-labelledby="h-calendar" hidden></section>
+  <section id="view-houses" class="view" aria-labelledby="h-houses" hidden></section>
+  <section id="view-guest" class="view" aria-labelledby="h-guest" hidden></section>
+</main>
+
+<div id="sheet" class="sheet" role="region" aria-label="Отметки в календаре" hidden></div>
+
+<nav class="tabbar" aria-label="Разделы окна" id="tabbar"></nav>
+
+<dialog id="booking-dialog" class="dialog" aria-labelledby="dlg-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="noscript">Для работы окна нужен JavaScript.</p></noscript>
+
+<script src="assets/calendar.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Окно собственника – турбаза «Бегемот» (демо)",
+  "short_name": "Окно Бегемот",
+  "description": "Демонстрационная версия: заявки, брони и календарь турбазы. Данные учебные.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe4",
+  "theme_color": "#1f3a2e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
