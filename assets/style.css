@@ -39,6 +39,11 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(200 116 44 / .3); }
 .btn:active { transform: translateY(0); }
 .btn-sm { padding: .5rem 1rem; font-size: .9rem; }
+.ic { width: 1.1em; height: 1.1em; fill: currentColor; vertical-align: -.18em; margin-right: .45em; }
+.btn-line { background: transparent; color: var(--pine); box-shadow: inset 0 0 0 2px var(--pine); margin: 0 .6rem .6rem 0; }
+.btn-line.is-off { opacity: .55; cursor: default; }
+.btn-line.is-off:hover { transform: none; box-shadow: inset 0 0 0 2px var(--pine); }
+.btn-call { font-size: 1.25rem; padding: 1rem 2rem; background: var(--fire); }
 .btn-ghost { background: transparent; color: var(--birch); box-shadow: inset 0 0 0 2px var(--birch); }
 
 .hero { position: relative; max-width: none !important; min-height: 78vh; display: grid; align-items: end;
@@ -60,7 +65,7 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
 .facts dd { margin: 0; font-weight: 600; }
 .updated { color: var(--muted); font-size: .9rem; margin-top: 1.5rem; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
 .house { background: #fff; border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 14px 30px rgb(31 58 46 / .08); }
 .house > *:not(.ph) { padding: 0 1.25rem; }
 .house .ph { display: block; aspect-ratio: 5 / 4; background: var(--river); overflow: hidden; }
@@ -86,7 +91,9 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
 
 .services { background: var(--birch); max-width: none !important; }
 .svc { list-style: none; padding: 0; margin: 0 auto; max-width: 1200px; display: grid; gap: 1rem; }
-.svc li { display: grid; gap: .2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.svc li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.svc span { grid-column: 1; }
+.svc b { grid-column: 2; grid-row: 1 / span 2; color: var(--pine); font: 700 1.1rem var(--font-head); white-space: nowrap; }
 .svc a { font: 600 1.25rem var(--font-head); }
 .svc span { color: var(--muted); font-size: .95rem; }
 
@@ -96,10 +103,6 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
 .booking { background: var(--pine); color: var(--birch); border-radius: var(--radius-l); display: grid; gap: 1rem;
   max-width: 760px !important; margin: 2rem auto 4rem !important; }
 .booking h2 { color: var(--birch); }
-.booking .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
-.booking label { display: grid; gap: .35rem; font-size: .9rem; }
-.booking input:not([type=checkbox]) { padding: .75rem; border-radius: var(--radius-s); border: 0; font: inherit; }
-.booking .consent { display: flex; gap: .6rem; align-items: flex-start; }
 .booking a { color: var(--birch); }
 .hint { font-size: .85rem; opacity: .8; margin: 0; }
 
@@ -127,8 +130,6 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
 .vid figcaption { color: var(--muted); font-size: .85rem; margin-top: .4rem; }
 .points { max-width: 62ch; padding-left: 1.2rem; }
 .points li { margin-bottom: .3rem; }
-.booking select { padding: .75rem; border-radius: var(--radius-s); border: 0; font: inherit; background: #fff; }
-.sent { background: rgb(244 239 228 / .15); padding: .8rem 1rem; border-radius: var(--radius-s); margin: 0; }
 
 /* Пометка «уточним» и плашка предварительного просмотра: только в версии для собственника. */
 .tbd { background: #ffe8a3; color: #5b4300; border-radius: 4px; padding: 0 .35em; font-size: .88em; font-weight: 600; white-space: nowrap; }
@@ -164,3 +165,50 @@ main > section, .page-h1 { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); max-
   .hd-info { position: static; }
   .vid.vert { flex-basis: 100%; max-width: 340px; }
 }
+
+/* Бриф заказчика: главное – звонок. Блок «Как забронировать», отличия базы, таблица цен, отзывы. */
+.booking { max-width: 960px !important; padding: clamp(1.5rem, 4vw, 2.5rem) !important; }
+.booking .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.booking .steps li { counter-increment: s; display: grid; gap: .3rem; padding-top: 2.6rem; position: relative; }
+.booking .steps li::before { content: counter(s); position: absolute; top: 0; left: 0; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--fire); color: #fff; font: 700 1rem var(--font-head); display: grid; place-items: center; }
+.booking .steps span { opacity: .85; font-size: .95rem; }
+.call-box { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: .5rem; }
+.call-num { margin: 0; font-size: 1.1rem; }
+.highlights ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.highlights li { display: grid; gap: .3rem; border-left: 4px solid var(--fire); padding: .2rem 0 .2rem 1rem; }
+.highlights strong { font: 700 1.25rem var(--font-head); color: var(--pine-deep); }
+.highlights span { color: var(--muted); }
+.guests { font-weight: 600; color: var(--pine); margin: 0 0 .4rem; }
+.house > .guests { padding-top: 0; }
+.house .ph { text-decoration: none; }
+.no-photo { display: grid; place-items: center; text-align: center; text-decoration: none; min-height: 160px; background: var(--birch); color: var(--muted); border-radius: var(--radius-l); margin: 0; width: 100%; height: 100%; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 14px 30px rgb(31 58 46 / .08); }
+th, td { text-align: left; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--pine); color: var(--birch); font-weight: 600; }
+td:last-child { font-weight: 700; color: var(--pine); white-space: nowrap; }
+td small { display: block; font-weight: 400; color: var(--muted); }
+.extras { display: grid; grid-template-columns: minmax(150px, 280px) 1fr; gap: .5rem 1.5rem; margin: 0; }
+.extras dt { color: var(--muted); }
+.extras dd { margin: 0; font-weight: 600; }
+.reviews p { max-width: 62ch; }
+
+/* Закреплённая кнопка звонка на телефоне. */
+.call-bar { display: none; }
+@media (max-width: 700px) {
+  .call-bar { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+    padding: .95rem var(--gutter) calc(.95rem + env(safe-area-inset-bottom)); background: var(--fire); color: #fff; font-weight: 700;
+    text-decoration: none; box-shadow: 0 -6px 20px rgb(0 0 0 / .18); }
+  body { padding-bottom: 60px; }
+  .svc li { grid-template-columns: 1fr; }
+  .svc b { grid-column: 1; grid-row: auto; }
+  .extras { grid-template-columns: 1fr; gap: .1rem; }
+  .extras dd { margin-bottom: .6rem; }
+  .top .btn-sm { display: none; }
+  .booking .steps { grid-template-columns: 1fr; }
+}
+
+/* Заголовок внутренней страницы: без лишней пустоты до первого блока. */
+.page-h1 { padding-bottom: 0 !important; }
+.page-h1 + section, .page-h1 + .house-detail { padding-top: 1.2rem; }
