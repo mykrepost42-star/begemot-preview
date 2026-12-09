@@ -219,3 +219,7 @@ td small { display: block; font-weight: 400; color: var(--muted); }
   .btn-sm { min-height: 44px; display: inline-flex; align-items: center; }
 }
 .btn-line.is-off { color: #4a4a46; }
+
+/* Что входит в проживание: две колонки. */
+.inc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 3rem; }
+.included h3 { margin: 0 0 .4rem; }
