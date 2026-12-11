@@ -223,3 +223,145 @@ td small { display: block; font-weight: 400; color: var(--muted); }
 /* Что входит в проживание: две колонки. */
 .inc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 3rem; }
 .included h3, .newyear h3 { margin: 1.2rem 0 .4rem; }
+
+/* ===== v2 (10.12.2026): узкая колонка, фото во всю длину кадра ===== */
+@font-face { font-family: 'Golos Text'; font-weight: 400; font-display: swap; src: url('fonts/golos-text-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: 'Golos Text'; font-weight: 400; font-display: swap; src: url('fonts/golos-text-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20BD; }
+@font-face { font-family: 'Golos Text'; font-weight: 600 700; font-display: swap; src: url('fonts/golos-text-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: 'Golos Text'; font-weight: 600 700; font-display: swap; src: url('fonts/golos-text-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20BD; }
+@font-face { font-family: 'Alegreya'; font-weight: 700; font-display: swap; src: url('fonts/alegreya-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: 'Alegreya'; font-weight: 700; font-display: swap; src: url('fonts/alegreya-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20BD; }
+
+:root {
+  --col: 640px;
+  --gutter: 20px;
+  --font-head: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --font-body: 'Golos Text', 'Segoe UI', Roboto, Arial, sans-serif;
+  --ember: #e3a05a;
+}
+html { background: #0e1d16; scroll-behavior: smooth; scroll-padding-top: 118px; }
+body { max-width: var(--col); margin: 0 auto; box-shadow: 0 0 80px rgb(0 0 0 / .45); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.005em; }
+h2 { font-size: clamp(1.9rem, 1.5rem + 2vw, 2.4rem); margin-bottom: 1.1rem; }
+main > section, .page-h1 { max-width: none; padding: 3rem var(--gutter); }
+.page-h1 { font-size: clamp(2.1rem, 1.7rem + 2vw, 2.7rem); padding-top: 2.4rem; }
+.kicker { color: var(--ember); letter-spacing: .14em; font-weight: 600; opacity: 1; }
+.preview-bar { position: static; }
+
+/* Шапка: логотип и кнопка, ниже меню лентой */
+.top { max-width: var(--col); margin: 0 auto; padding: 10px var(--gutter) 0; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; }
+.top .btn-sm { order: 2; min-height: 40px; display: inline-flex; align-items: center; }
+.top .logo { order: 1; margin-right: auto; font-size: 1.55rem; }
+.top nav { order: 3; flex: 0 0 100%; flex-wrap: nowrap; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: .35rem var(--gutter) .6rem; }
+.top nav::-webkit-scrollbar { display: none; }
+.top nav a { white-space: nowrap; font-size: .95rem; padding: .35rem 0; border-bottom: 2px solid transparent; }
+.top nav a[aria-current] { border-bottom-color: var(--ember); }
+.top .btn-sm { display: inline-flex !important; }
+
+/* Первый экран: фото во всю длину кадра */
+.hero { min-height: min(100svh, 880px); }
+.hero-ph::after { background: linear-gradient(180deg, rgb(14 29 22 / .25) 0%, rgb(14 29 22 / 0) 28%, rgb(14 29 22 / .55) 62%, rgb(14 29 22 / .94) 100%); }
+.hero-img { object-position: 50% 30%; }
+.hero-text { max-width: none; padding: 2rem var(--gutter) 2.2rem; }
+.hero h1 { font-size: clamp(2.3rem, 1.8rem + 3vw, 3rem); line-height: 1.04; margin: .5rem 0 .9rem; text-wrap: balance; }
+.hero .lead { font-size: 1.08rem; max-width: 34ch; opacity: .95; margin: 0 0 1rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.hero-facts li { background: rgb(251 248 242 / .14); backdrop-filter: blur(6px); border: 1px solid rgb(251 248 242 / .28); border-radius: 999px; padding: .3rem .85rem; font-size: .88rem; }
+.hero-facts li b { color: var(--ember); font-weight: 600; }
+.hero .btn { display: block; text-align: center; margin: 0 0 .6rem; }
+.hero .btn-ghost { background: rgb(14 29 22 / .3); }
+.btn { border-radius: 10px; padding: .95rem 1.4rem; }
+.btn-sm { padding: .55rem 1.1rem; }
+
+/* Факты в три строки */
+.highlights { padding-top: 2.4rem; padding-bottom: 1rem; }
+.highlights ul { grid-template-columns: 1fr; gap: 1rem; }
+
+/* Дома: каждое фото во всю длину */
+.houses { padding: 3rem 0 1rem !important; }
+.houses > h2 { padding: 0 var(--gutter); }
+.grid { display: block; }
+.house { background: none; box-shadow: none; border-radius: 0; margin-bottom: 2.6rem; }
+.house .ph { position: relative; aspect-ratio: 3 / 4; display: block; border-radius: 0; background: var(--river); }
+.house .ph img { object-position: 50% 40%; }
+.house .ph::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgb(14 29 22 / .86)); pointer-events: none; }
+.house .ph-cap { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1.2rem; z-index: 1; color: var(--birch); display: grid; gap: .1rem; }
+.house .ph-cap b { font: 700 2rem/1.05 var(--font-head); }
+.house .ph-cap em { font-style: normal; font-size: 1rem; color: var(--ember); font-weight: 600; }
+.house .hb { padding: 1.1rem var(--gutter) 0; }
+.house .hb > * { padding: 0 !important; }
+.house .kind { margin: 0 0 .4rem; }
+.house .guests { margin: 0 0 .6rem; }
+.house .hb ul { margin: 0 0 1rem; padding-left: 1.2rem !important; }
+.house .hb li { margin-bottom: .25rem; }
+
+/* Галереи: узкая колонка, кадры идут встык по всей ширине */
+.gal { display: block; column-width: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 !important; overflow: visible; }
+.gal figure { display: block; flex: none !important; height: auto !important; max-width: none !important; aspect-ratio: auto !important; margin: 0 0 6px; border-radius: 0; }
+.gal a { display: block; height: auto !important; }
+.gal img { width: 100% !important; height: auto !important; max-width: none; min-height: 0; object-fit: cover; }
+.gal figcaption { font-size: .82rem; padding: 2.2rem var(--gutter) .8rem; }
+.gal figure.wide { aspect-ratio: auto; }
+.hint-photo { padding: 0; }
+.vids { display: block; margin: 0 calc(-1 * var(--gutter)); }
+.vid, .vid.horiz, .vid.vert { max-width: none; margin: 0 0 6px; }
+.vid video { border-radius: 0; }
+.vid figcaption { padding: .4rem var(--gutter) 0; }
+
+/* Подробный блок дома */
+.house-detail { display: block; padding: 2.6rem var(--gutter) 2rem !important; }
+.house-detail + .house-detail { border-top: 0; }
+.hd-info { position: static; margin-top: 1.2rem; border-radius: 14px; }
+
+/* Услуги, цены, вопросы */
+.services { background: var(--birch); }
+.svc li { grid-template-columns: 1fr auto; }
+.svc a { font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; }
+.table-wrap { overflow: visible; }
+table, thead, tbody, tr, th, td { display: block; }
+table { background: none; box-shadow: none; border-radius: 0; }
+thead { display: none; }
+tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+td { padding: 0; border: 0; }
+td:first-child { font: 700 1.2rem var(--font-head); color: var(--pine-deep); }
+td:nth-child(2) { grid-column: 1; grid-row: 2; color: var(--muted); font-size: .92rem; }
+td:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-size: 1.05rem; }
+.extras { grid-template-columns: 1fr; gap: 0; }
+.extras dt { margin-top: .9rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.facts dl { display: block; }
+.facts dt { margin-top: .9rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.facts dd { margin: 0; }
+.faq details { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.inc-cols { grid-template-columns: 1fr; }
+.newyear h3 { font-family: var(--font-head); font-size: 1.5rem; margin: 1.6rem 0 .7rem; }
+
+/* Бронь */
+.booking { margin: 2rem var(--gutter) 4rem !important; max-width: none !important; border-radius: 18px; }
+.booking .steps { grid-template-columns: 1fr; }
+.call-box { display: grid; gap: .8rem; }
+.btn-call { text-align: center; }
+.foot { max-width: var(--col); margin: 0 auto; padding: 2.4rem var(--gutter) 6rem; }
+
+/* Телефон: закреплённая кнопка внизу идёт по ширине колонки */
+@media (max-width: 700px) {
+  body { box-shadow: none; }
+  .hero { min-height: 100svh; }
+  .house .ph-cap b { font-size: 1.75rem; }
+}
+@media (min-width: 701px) {
+  .call-bar { display: flex; align-items: center; justify-content: center; position: sticky; bottom: 0; z-index: 6; width: 100%; padding: .95rem var(--gutter); background: var(--fire-btn); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 -6px 20px rgb(0 0 0 / .18); }
+  body { padding-bottom: 0; }
+}
+
+/* Появление блоков при прокрутке, только если браузер умеет и нет запрета на движение */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise both linear; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  }
+}
+
+.gal, .house-detail .gal { columns: auto !important; column-width: auto !important; }
+.house .hb .btn-line { display: block; text-align: center; margin: 0 0 .4rem; font-size: 1rem; padding: .8rem 1rem; color: var(--pine); }
+.hd-info .btn { display: block; text-align: center; }
