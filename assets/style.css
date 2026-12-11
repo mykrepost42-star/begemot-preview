@@ -222,4 +222,4 @@ td small { display: block; font-weight: 400; color: var(--muted); }
 
 /* Что входит в проживание: две колонки. */
 .inc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 3rem; }
-.included h3 { margin: 0 0 .4rem; }
+.included h3, .newyear h3 { margin: 1.2rem 0 .4rem; }
