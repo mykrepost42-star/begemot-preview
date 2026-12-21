@@ -1,0 +1,97 @@
+/* Подбор состава поездки и её стоимости */
+main:has(#calendar) .intro {max-width:1250px}
+main:has(#calendar) .intro h1 {max-width:none;font-size:clamp(36px,4.3vw,76px);text-wrap:balance}
+#calendar {align-items:start;gap:clamp(20px,2.2vw,42px);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+#calendar .planner,#calendar .result {padding:clamp(24px,2vw,36px)}
+#calendar .planner h2,#similar h2 {font-size:clamp(26px,2.2vw,36px)}
+#calendar .summary {position:sticky;top:20px}
+#calendar .planner input,#calendar .planner select {font-size:16px;min-height:46px;padding:10px;font-variant-numeric:tabular-nums}
+.trip-mode {display:grid;grid-template-columns:1fr 1.14fr;padding:4px;background:#e4dfd2;border-radius:10px;margin-bottom:18px}
+.trip-mode button {min-height:46px;line-height:1.25;padding:6px 9px;font-size:15px;font-weight:600;border-radius:8px;color:var(--ink)}
+.trip-mode [aria-pressed="true"] {color:white;background:var(--pine)}
+#calendar .trip-note,#calendar label small {color:#44564a;font-size:14px;font-weight:400;line-height:1.4;letter-spacing:0}
+#calendar .trip-note:not(:empty) {margin-top:7px}
+#calendar #daily {margin:6px 0}
+#calendar label small {display:block;margin-top:2px}
+#calendar .trip-field,#calendar .trip-check {display:flex;gap:10px;align-items:center;line-height:1.3;min-height:46px}
+#calendar .trip-field {justify-content:space-between}
+#calendar .trip-field input {flex-shrink:0;width:72px;margin:0}
+#calendar .trip-group {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:15px}
+#calendar #young-field {margin-top:10px}
+#calendar .trip-check {cursor:pointer}
+#calendar .trip-check input {appearance:auto;flex:none;margin:0;width:22px;height:22px;min-height:0;accent-color:var(--pine);cursor:pointer}
+.trip-services {margin-top:18px;padding-top:18px;border-top:1px solid #c9c2b3}
+.trip-services .trip-note {margin-bottom:8px}
+.trip-service {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding-block:6px}
+#calendar .trip-service .trip-field {font-size:15px;font-weight:400}
+#calendar .trip-offer {margin:8px 0 12px;background:#f9f6ec;border-left:3px solid #a86b2c;padding:10px 14px;color:#66421f;font-size:15px;line-height:1.4}
+#calendar #stay-extras .trip-field {padding:10px 0;border-top:1px solid #d3cbbc}
+.trip-tools {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.trip-tools :is(button,a) {display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.trip-tools a {display:none}
+#receipt .eyebrow {margin-bottom:10px}
+#receipt h2 {overflow-wrap:anywhere}
+#receipt p:empty,#breakdown:empty {display:none}
+#receipt #period {margin-top:10px;font-size:16px}
+#breakdown {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:18px 0 0;padding:16px 0;border-block:1px solid #ffffff50;line-height:1.45;font-size:16px;font-variant-numeric:tabular-nums}
+#breakdown dd {margin:0;text-align:right;font-weight:600}
+#receipt #trip-error {color:#ffe2b5;font-size:16px}
+#trip-total {margin-top:18px}
+#receipt #estimate {margin-top:6px;line-height:1.05;color:#f8d69d;font-size:clamp(42px,4.5vw,70px)}
+#receipt #per-person {margin-top:10px;color:#f8d69d;font-size:16px}
+#receipt #confirmation {margin-block:16px;line-height:1.5;font-size:15px}
+#receipt #alternatives-field {font-size:15px;line-height:1.4;margin:12px 0 8px}
+#receipt #alternatives {accent-color:var(--gold)}
+#receipt .channels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+#receipt .channels .btn {padding:10px;gap:8px;margin:0}
+#receipt .number {font-size:clamp(26px,2.3vw,34px);color:var(--cream)}
+#similar {padding:24px 0 12px}
+#similar>div {margin-top:12px}
+#similar>div>div {display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line)}
+#similar>div>div>* {min-height:52px;display:flex;justify-content:center;flex-direction:column;font-size:15px;text-align:left;padding:9px 0;line-height:1.4;color:var(--pine)}
+#similar a {text-decoration:underline;text-underline-offset:3px}
+#similar button {font-weight:600}
+#similar small {display:block;font-size:14px;font-weight:400;color:var(--sub)}
+#message-dialog .dial {margin-top:6px;justify-content:space-between;gap:2px 10px;border:0;padding:0}
+#message-dialog label {display:block;margin-top:16px;font-weight:600}
+#message-dialog .note {margin-top:4px;font-size:14px;line-height:1.4}
+#message-dialog textarea {margin-top:10px;max-height:38dvh;min-height:106px;border-color:#728678}
+#message-dialog textarea:focus-visible {outline:3px solid #865423;outline-offset:2px}
+#message-dialog #copy-message {width:100%;min-height:46px;margin-top:10px;padding:10px;white-space:normal}
+#message-dialog [disabled] {opacity:.65;cursor:default}
+#message-dialog #copy-status {font-size:15px}
+#message-dialog #choose-max[aria-expanded="true"] {background:var(--gold);color:var(--ink)}
+#max-help {border-left:3px solid var(--gold);padding-left:14px}
+#max-help a {display:flex;width:fit-content}
+@media(max-width:1040px){
+  #calendar,main:has(#calendar) .intro {max-width:670px}
+  #calendar {grid-template-columns:minmax(0,1fr)}
+  #calendar .summary {position:static}
+  .trip-tools a {display:inline-flex}
+}
+@media(max-width:700px){
+  #calendar {width:calc(100% - 24px);gap:12px}
+  #calendar .planner,#calendar .result {padding:18px 14px}
+  #calendar .planner label {font-size:15px}
+  #calendar .trip-group,#calendar .dates {gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #calendar .trip-group label {display:block}
+  #calendar .trip-group input {width:100%;margin-top:6px}
+  #calendar .planner input[type="date"] {padding-inline:6px;max-width:100%;min-width:0}
+  #calendar .trip-field input[type="number"] {padding-inline:8px}
+  #calendar .trip-service .trip-field {display:block;font-size:14px}
+  #calendar .trip-service .trip-field input {margin-top:2px}
+  #calendar .trip-offer {font-size:14px}
+  #calendar .trip-mode button {font-size:14px;padding-inline:5px}
+  #receipt #breakdown {font-size:15px;gap:9px 5px}
+  #receipt #trip-error,#receipt #period {font-size:15px}
+  #receipt .channels .btn {font-size:15px;padding-inline:6px}
+  #calendar .summary>.actions {gap:6px 22px}
+  #calendar .summary>.actions a {margin:0}
+  #message-dialog .dial .text-link {font-size:15px}
+  #message-dialog .dial .number {font-size:22px}
+}
+@media(max-width:359px){
+  #calendar .dates {grid-template-columns:1fr}
+  #receipt .channels .btn svg {display:none}
+  #message-dialog .dial .number {font-size:20px}
+}

@@ -458,6 +458,113 @@ footer {background:var(--deep);color:#f0efe5;font-size:15px}
   .hero .tariff {font-size:13px}
 }
 
+/* Звонок, выбор мессенджера и календарь */
+.bar-actions .number {font:600 clamp(14px,1.13vw,19px)/1.2 'Golos Text',sans-serif;white-space:nowrap;color:var(--cream);letter-spacing:0}
+.bar-actions {gap:clamp(12px,1.6vw,32px)}
+.bar #nav {gap:clamp(14px,1.7vw,34px)}
+.bar #nav a {white-space:nowrap}
+.hero .capacity {margin-top:10px;font-weight:600}
+.hero .place {line-height:1.4}
+.hero .travel {white-space:nowrap}
+.hero .actions {margin-top:24px}
+.hero .tariff {margin-top:14px}
+.hero-body {padding-block:clamp(32px,3vw,60px)}
+.hero .welcome {text-wrap:pretty}
+.winter p a {text-decoration:underline;text-underline-offset:4px}
+.channels {gap:10px;margin-top:14px}
+.channels .btn {margin:0;padding-inline:18px;min-height:50px}
+.booking .text-link {margin-top:12px;border-color:#ffffff85}
+.contact [data-write] {margin-top:10px}
+html:not(.js) [data-write] {display:none}
+#message-dialog {width:min(520px,96vw);max-width:96vw;max-height:94dvh;border:0;background:var(--cream);padding:clamp(18px,4vw,32px);color:var(--text);border-radius:18px;overscroll-behavior:contain}
+#message-dialog::backdrop {background:#001915bb}
+#message-dialog h2 {font-size:clamp(28px,6vw,38px)}
+#message-dialog .number {font-size:clamp(20px,4vw,26px)}
+#message-close {width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid #93a297;border-radius:50%}
+#message-dialog textarea {font:inherit;font-size:16px;line-height:1.45;display:block;width:100%;padding:12px 14px;margin:14px 0 0;border:1px solid #a0b0a0;border-radius:9px;resize:vertical;background:#fff;color:var(--ink)}
+#message-dialog .channels .btn {flex:1;padding-inline:10px;white-space:normal}
+#message-dialog .dial {display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#message-dialog .dial a {border:none;white-space:nowrap}
+#max-help {font-size:15px;margin-top:16px}
+#max-help .btn {font-size:14px}
+#copy-status:not(:empty) {padding-block:10px;font-weight:600}
+main:has(#calendar) .intro {padding-block:20px 30px}
+main:has(#calendar) h1 {font-size:clamp(42px,4.6vw,74px);margin-top:8px}
+.calculator {align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,44px);max-width:1250px}
+.calculator .planner,.calculator .result {padding:clamp(22px,2.5vw,42px)}
+.planner .dates {margin:14px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.planner input,.planner select {min-height:48px;margin-top:5px}
+#verified {min-width:0}
+.summary {min-width:0}
+.summary .result #demo-note {margin-top:0}
+.summary .result h2 {font-size:clamp(32px,3.05vw,49px);line-height:1.08}
+.summary .result p {margin-top:14px}
+.summary .result #confirmation {font-size:15px;color:#dce6da}
+.summary .result output {color:var(--gold)}
+#guest-note {font-size:14px;color:#ffe0ae}
+.summary .result .number {font-size:clamp(26px,2.25vw,34px)}
+.summary>.actions {gap:24px;margin-top:12px}
+.summary>.actions .text-link {font-size:15px}
+@media(max-width:1190px) and (min-width:1041px) {
+  .bar #nav {gap:12px;font-size:13px}
+  .bar-actions .btn {padding-inline:12px;gap:6px}
+  .bar-actions {gap:10px}
+  .bar {gap:12px}
+}
+@media(max-width:1040px) {
+  .bar #nav {gap:0 20px}
+  .calculator {grid-template-columns:1fr;max-width:650px}
+}
+@media(max-width:700px) {
+  .bar-actions {gap:6px}
+  .bar-actions .number {font-size:14px;color:#ffe2b6;min-height:44px}
+  .bar .date-btn {width:44px;padding:0;border:0;background:transparent;color:white}
+  .bar .date-btn span {display:none}
+  .bar .date-btn svg {display:block;width:24px;height:24px}
+  .bar {gap:6px}
+  .dock.active {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  body {padding-bottom:env(safe-area-inset-bottom)}
+  .hero-body {padding:0 0 22px}
+  .hero .place {font-size:13px;line-height:1.45;gap:8px;min-height:42px}
+  .hero .place>span {text-wrap:balance}
+  .hero h1 {margin-block:7px 12px}
+  .hero .welcome {line-height:1.42;font-size:clamp(15px,3.95vw,17px)}
+  .hero .capacity {font-size:clamp(14px,3.68vw,16px);margin-top:8px}
+  .hero .actions {margin-top:16px;grid-template-columns:1fr 1.4fr}
+  .hero .glass svg {display:none}
+  .hero .tariff {margin-top:10px}
+  .hero .hero-art {height:clamp(202px,63vw,334px)}
+  .booking .channels .btn,.summary .channels .btn {flex:1;font-size:15px;padding-inline:9px}
+  .booking .wrap>div+div {width:100%}
+  main:has(#calendar) .intro {padding-block:8px 20px}
+  main:has(#calendar) h1 {margin:2px 0 0}
+  .calculator {width:calc(100% - 24px);gap:14px}
+  .calculator .planner,.calculator .result {padding:18px 14px}
+  .planner .dates {gap:8px}
+  .planner input {padding-inline:6px;font-size:16px;min-width:0;max-width:100%;display:block}
+}
+@media(max-width:383px) {
+  .bar .brand {font-size:26px}
+  .bar .brand span {font-size:7px}
+  .bar-actions .number {font-size:13px}
+  .bar-actions {gap:2px}
+  .calculator {width:calc(100% - 16px)}
+  .calculator .planner {padding-inline:10px}
+  .planner label {font-size:15px}
+  .channels .btn .icon {display:none}
+}
+@media(max-width:349px) {
+  .bar .date-btn {display:none}
+  .bar #nav .extra a:last-child {color:var(--gold)}
+  .planner .dates {grid-template-columns:1fr}
+  .hero .btn {font-size:13px}
+  .summary>.actions {gap:12px}
+}
+@media(max-height:740px) and (max-width:700px) {
+  .hero .hero-art {height:clamp(178px,31vh,225px)}
+  .hero h1 {font-size:46px}
+}
+
 @font-face { font-family: 'Golos Text'; font-weight: 400; font-display: swap; src: url('fonts/golos-text-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0400-04FF, U+2116; }
 @font-face { font-family: 'Golos Text'; font-weight: 400; font-display: swap; src: url('fonts/golos-text-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20BD; }
 @font-face { font-family: 'Golos Text'; font-weight: 600 700; font-display: swap; src: url('fonts/golos-text-cyrillic-600-normal.woff2') format('woff2'); unicode-range: U+0400-04FF, U+2116; }

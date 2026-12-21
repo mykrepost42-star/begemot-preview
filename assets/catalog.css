@@ -1,0 +1,137 @@
+.preview-label{background:#f1e9d9;color:#28483d;display:flex;justify-content:center;align-items:center;gap:8px;text-align:center;padding:5px 10px;font:400 14px/1.34 'Golos Text',Arial,sans-serif}
+@media(max-width:540px){
+  .preview-label{display:block;font-size:12px;padding:5px 6px;text-wrap:balance}
+  .preview-label span{margin-inline:1px}
+}
+.register span:first-child{flex-basis:100%}
+.register span{max-width:100%;overflow-wrap:anywhere}
+/* Фасад. Слева и справа у балкона разница 22 px на 750 px. */
+.holiday .hero-art{overflow:hidden}
+.holiday .hero-art img,.photo img[src*="ng-bolshoy-snaruzhi"]{transform:rotate(1.7deg) scale(1.045);object-position:50% 45%}
+#viewer img[src*="ng-bolshoy-snaruzhi"]{transform:rotate(1.7deg) scale(.96)}
+.hero .tariff{width:min(40vw,520px);font-size:clamp(15px,1.04vw,19px);line-height:1.38;display:grid;gap:3px;margin-top:clamp(18px,1.7vw,32px)}
+.tariff>span{color:#edc486;font-weight:600;margin-bottom:3px}
+.tariff>div{display:flex;justify-content:space-between;gap:8px}
+.tariff strong{white-space:nowrap}
+.tariff small{font-size:max(.86em,14px);color:#dee3d8;margin-top:4px;text-wrap:pretty}
+.hero .capacity{font-size:clamp(16px,1.15vw,21px);font-weight:400;line-height:1.42;color:#e1e9de}
+.hero .welcome{line-height:1.42}
+.hero-body{padding-block:clamp(22px,2.1vw,46px)}
+.hero h1{margin-block:10px 20px}
+.hero .place{width:fit-content;max-width:46vw;min-height:44px;font-size:clamp(14px,1.02vw,19px)}
+.hero .actions{gap:10px}
+.hero .btn{padding-inline:clamp(14px,1.26vw,28px)}
+.register{border-top:1px solid #ffffff30;display:flex;flex-wrap:wrap;align-items:center;gap:6px 30px;padding:15px 0;color:#dae2d7;font-size:14px}
+.register .text-link,.bath-links .text-link{color:#ffe0ae;border:0;text-decoration:underline;text-underline-offset:4px;font-size:inherit}
+.bath-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:24px}
+.bath-links .btn{margin:0;white-space:normal}
+.booking ol{padding-left:1.25em;margin-bottom:0}
+.booking li::marker{color:var(--gold)}
+html:not(.js) :is(.filters,.options,.compare-option,.matches){display:none}
+.filters,.quick,.options,.selection,.matches,.guest-filter,.compare-dates{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters,.options{justify-content:space-between}
+.filters{margin-top:16px}
+.quick button,.person-filter summary,.compare-option,.matches button,.selection button,#compare-close{min-height:44px;min-width:44px;font-size:15px;font-weight:600}
+.quick button{padding:8px 18px;border:1px solid #9baea2;border-radius:25px}
+.quick button[aria-pressed=true],.quick button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.person-filter{border:0;margin:0}
+.person-filter summary{justify-content:start;gap:12px;padding:0;color:var(--pine);min-height:46px}
+.person-filter[open]{width:100%;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.filters .person-filter p.note{padding:0;margin:6px 0}
+.guest-filter label,.compare-dates label{flex:1;min-width:0;max-width:225px;font-size:15px}
+.guest-filter input,.compare-dates input{display:block;width:100%;min-width:0;height:46px;border:1px solid #81998b;border-radius:8px;padding:5px 10px;font-size:16px;background:white;margin-top:4px}
+.matches{font-size:15px;margin-bottom:20px;gap:0 16px}
+.matches button{text-decoration:underline;text-underline-offset:4px}
+.selection{position:sticky;top:6px;background:var(--pine);color:white;padding:8px 12px 8px 20px;margin:0 auto 16px;width:fit-content;border-radius:10px;z-index:3;box-shadow:0 5px 20px #0a282322;font-size:15px;flex-wrap:nowrap}
+.selection .btn{background:var(--gold);color:var(--deep);margin-left:8px;min-height:44px}
+.selection button:disabled,.compare-option:disabled{cursor:default;opacity:.77}
+.selection #clear-compare,#compare-close{display:grid;place-items:center}
+.options{gap:4px;margin:-10px 0 6px}
+.compare-option{display:inline-flex;align-items:center;gap:8px;color:var(--pine)}
+.compare-option:before{content:'';width:17px;height:17px;border:1px solid #72897e;border-radius:5px;background:white}
+.compare-option[aria-pressed=true]:before{display:grid;place-items:center;content:'✓';background:var(--pine);color:white}
+.holiday-tag{color:#734412;font-size:14px;font-weight:600;line-height:1.3}
+.detail .holiday-tag{display:block;margin:10px 0}
+body:has(#compare-dialog[open]){overflow:hidden}
+#compare-dialog{width:min(1020px,96vw);max-width:96vw;max-height:94dvh;padding:0 clamp(12px,2vw,30px) 22px;background:var(--cream);border:0;border-radius:16px;color:var(--ink);overscroll-behavior:contain}
+#compare-dialog::backdrop{background:#001915bb}
+#compare-dialog .row{position:sticky;top:0;z-index:2;background:var(--cream);padding:14px 0}
+#compare-dialog h2{font-size:clamp(27px,4vw,40px)}
+#compare-close{border-radius:50%;border:1px solid #93a297}
+#compare-dialog table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.35;text-align:left;margin-top:10px}
+#compare-dialog th,#compare-dialog td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top;overflow-wrap:anywhere}
+#compare-dialog thead{font-size:20px;color:var(--cream);background:var(--pine);position:sticky;z-index:1;top:72px}
+#compare-dialog picture{height:auto;aspect-ratio:1.45;border-radius:6px;overflow:hidden}
+#compare-dialog .btn{width:100%;padding-inline:4px;font-size:15px;min-height:44px}
+#compare-dialog tbody tr:nth-child(3){background:var(--sand);font-weight:600}
+@media(min-width:931px) and (max-width:1439px){
+  .holiday .hero-art{height:auto;aspect-ratio:4/3;top:50%;transform:translateY(-50%);bottom:auto}
+  .holiday .hero-art::after{background:linear-gradient(90deg,var(--deep),transparent 16%),linear-gradient(0deg,var(--deep),transparent 12% 94%,var(--deep))}
+  .hero .btn{font-size:14px}
+  .hero .place{max-width:43vw}
+  .hero .actions{gap:8px}
+}
+@media(max-width:930px) and (min-width:701px){
+  .hero .tariff,.hero .place,.hero p{max-width:42vw;width:42vw}
+  .hero .tariff,.hero .capacity{font-size:14px}
+  .hero .actions{margin-top:14px}
+  .hero .glass{padding:0}
+}
+@media(min-width:701px) and (max-width:1439px){
+  .holiday .hero-art{mask-image:linear-gradient(to bottom,transparent,#000 2% 98%,transparent)}
+  .hero .travel b{display:none}
+  .hero .travel{display:block}
+  .holiday .hero-art::after{inset:0;background:linear-gradient(90deg,var(--deep),transparent 16%),linear-gradient(0deg,var(--deep) 1%,transparent 16% 92%,var(--deep) 99%)}
+}
+.hero .travel b{font-weight:400}
+@media(max-width:760px){
+  .quick{gap:6px}
+  .quick button{padding-inline:12px;font-size:14px}
+  .filters{gap:5px}
+  .guest-filter{gap:6px;align-items:end}
+  .guest-filter label,.compare-dates label{font-size:14px}
+  .matches{margin-bottom:10px}
+  .filters summary{font-size:15px}
+  .selection{font-size:13px;line-height:1.2;padding:5px 2px 5px 10px;gap:5px}
+  .selection .btn{font-size:14px;margin:0;padding:4px 10px}
+  .register{display:grid;gap:4px}
+  #compare-dialog{max-width:100%;width:100%;max-height:98dvh;padding-inline:10px}
+  #compare-dialog .row{padding-block:7px}
+  #compare-dialog table,#compare-dialog tbody{display:block;font-size:14px}
+  #compare-dialog thead{display:block;top:58px;font-size:15px}
+  #compare-dialog tr{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+  #compare-dialog table:has(thead th:nth-child(4)){--cols:3}
+  #compare-dialog thead th:first-child{display:none}
+  #compare-dialog tbody th{grid-column:1/-1;color:#6b491d;padding:8px 4px 2px;border:0}
+  #compare-dialog th,#compare-dialog td{padding:6px 4px;text-align:left}
+  #compare-dialog td+td{border-left:1px solid var(--line)}
+  #compare-dialog .btn{font-size:clamp(12px,3.45vw,15px);white-space:normal}
+  .compare-dates input{padding:4px;font-size:16px}
+}
+@media(max-width:700px){
+  .holiday .hero .hero-art{height:73vw;max-height:none}
+  .hero .travel{display:block}
+  .hero .travel b{display:none}
+  .holiday .hero-art img{object-position:center 42%}
+  .hero-body{padding-block:0 24px}
+  .hero .place{max-width:100%;font-size:14px;line-height:1.35}
+  .hero .capacity{font-size:15px;margin-top:6px}
+  .hero h1{margin:5px 0 10px}
+  .hero .actions{margin-top:15px}
+  .hero .btn{padding:6px;font-size:14px}
+  .hero .tariff{width:100%;max-width:430px;margin-top:16px;gap:1px;font-size:14px}
+  .hero .tariff small{font-size:14px}
+  .hero .tariff>span{margin-bottom:2px}
+  .bath-links .btn{padding-inline:15px}
+}
+@media(max-width:460px){
+  .quick{display:grid;grid-template-columns:1.48fr 1fr;width:100%}
+  .quick button{padding-inline:4px;font-size:14px;line-height:1.18}
+  .options .compare-option,.holiday-tag{font-size:13px}
+}
+.quick button,.guest-filter input,.compare-dates input,.planner input,.planner select,.browse button,.btn.plain,#compare-close,#message-close{border-color:#72897e}
+@media(max-width:375px){
+  .hero .place,.hero .capacity{font-size:14px}
+  .hero h1{font-size:46px}
+  .hero .actions{gap:7px}
+}
